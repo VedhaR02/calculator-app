@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculation History | Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="history-page">
+
+        <header class="history-page-header">
+            <div>
+                <h1>Calculation History</h1>
+                <p>Your previous calculations are saved here.</p>
+            </div>
+
+            <span class="project-tag">PROJECT 02</span>
+        </header>
+
+        <section class="history-card">
+
+            <div class="history-page-actions">
+                <h2>Recent Calculations</h2>
+                <button id="clear-history">Clear All</button>
+            </div>
+
+            <ul id="history-list">
+                <li class="empty-history">No calculations yet</li>
+            </ul>
+
+        </section>
+
+        <a href="index.html" class="back-link">
+            ← Back to Calculator
+        </a>
+
+        <footer class="footer">
+            Designed with ♥ by Vedha
+        </footer>
+
+    </main>
+
+    <script>
+        const historyList = document.getElementById("history-list");
+        const clearButton = document.getElementById("clear-history");
+
+        function displayHistory() {
+            const history = JSON.parse(
+                localStorage.getItem("calculatorHistory") || "[]"
+            );
+
+            historyList.innerHTML = "";
+
+            if (history.length === 0) {
+                historyList.innerHTML =
+                    '<li class="empty-history">No calculations yet</li>';
+                return;
+            }
+
+            history.forEach(item => {
+                const li = document.createElement("li");
+
+                const expression = document.createElement("span");
+                expression.textContent = item.expression;
+
+                const result = document.createElement("strong");
+                result.textContent = "= " + item.result;
+
+                li.appendChild(expression);
+                li.appendChild(result);
+
+                historyList.appendChild(li);
+            });
+        }
+
+        clearButton.addEventListener("click", () => {
+            localStorage.removeItem("calculatorHistory");
+            displayHistory();
+        });
+
+        displayHistory();
+    </script>
+
+</body>
+</html>

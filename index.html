@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator | Mini Project 02</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="calculator">
+
+        <header class="calculator-header">
+            <div>
+                <h1>Calculator</h1>
+                <p>Simple calculations, beautifully done.</p>
+            </div>
+            <span class="project-tag">PROJECT 02</span>
+        </header>
+
+        <section class="display">
+            <div id="previous-operand"></div>
+            <div id="current-operand">0</div>
+        </section>
+
+        <section class="buttons">
+            <button class="operator" data-action="clear">AC</button>
+            <button class="operator" data-action="delete">DEL</button>
+            <button class="operator" data-operator="%">%</button>
+            <button class="operator" data-operator="/">÷</button>
+
+            <button data-number="7">7</button>
+            <button data-number="8">8</button>
+            <button data-number="9">9</button>
+            <button class="operator" data-operator="*">×</button>
+
+            <button data-number="4">4</button>
+            <button data-number="5">5</button>
+            <button data-number="6">6</button>
+            <button class="operator" data-operator="-">−</button>
+
+            <button data-number="1">1</button>
+            <button data-number="2">2</button>
+            <button data-number="3">3</button>
+            <button class="operator" data-operator="+">+</button>
+
+            <button class="zero" data-number="0">0</button>
+            <button data-number=".">.</button>
+            <button class="equal" data-action="calculate">=</button>
+        </section>
+
+        <p class="keyboard-hint">
+            Use your keyboard to calculate
+        </p>
+
+        <a href="history.html" class="history-link">
+            View Calculation History →
+        </a>
+
+        <footer class="footer">
+            Designed with ♥ by Vedha
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

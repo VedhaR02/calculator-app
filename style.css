@@ -1,0 +1,539 @@
+
+/* ==========================
+   1. RESET
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================
+   2. SILVER WAVES BACKGROUND
+========================== */
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+    font-family: Arial, sans-serif;
+
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+
+    background: #e8e8e8;
+}
+
+/* First silver wave */
+
+body::before {
+    content: "";
+    position: fixed;
+
+    left: -25%;
+    bottom: -35%;
+
+    width: 150%;
+    height: 70%;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #c4c4c4,
+        #f5f5f5,
+        #a8a8a8
+    );
+
+    border-radius: 48% 52% 0 0 / 25% 30% 0 0;
+
+    transform: rotate(-5deg);
+
+    animation: silverWaveOne 9s ease-in-out infinite alternate;
+}
+
+/* Second silver wave */
+
+body::after {
+    content: "";
+    position: fixed;
+
+    left: -20%;
+    bottom: -43%;
+
+    width: 145%;
+    height: 65%;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        120deg,
+        #b5b5b5,
+        #ffffff,
+        #d0d0d0,
+        #f8f8f8
+    );
+
+    border-radius: 55% 45% 0 0 / 30% 25% 0 0;
+
+    transform: rotate(5deg);
+
+    animation: silverWaveTwo 12s ease-in-out infinite alternate;
+}
+
+/* Wave animation 1 */
+
+@keyframes silverWaveOne {
+    0% {
+        transform: translateX(-5%) translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateX(3%) translateY(-35px) rotate(-2deg);
+    }
+
+    100% {
+        transform: translateX(7%) translateY(10px) rotate(-6deg);
+    }
+}
+
+/* Wave animation 2 */
+
+@keyframes silverWaveTwo {
+    0% {
+        transform: translateX(5%) translateY(0) rotate(5deg);
+    }
+
+    50% {
+        transform: translateX(-4%) translateY(-45px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateX(-8%) translateY(15px) rotate(6deg);
+    }
+}
+
+/* ==========================
+   3. CALCULATOR CARD
+========================== */
+
+.calculator,
+.history-page {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 390px;
+
+    padding: 28px;
+
+    background: #171717;
+    color: white;
+
+    border: 1px solid #303030;
+    border-radius: 25px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+
+    animation: appear 0.6s ease;
+}
+
+/* ==========================
+   4. HEADER
+========================== */
+
+.calculator-header,
+.history-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.calculator-header h1,
+.history-page-header h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.calculator-header p,
+.history-page-header p {
+    color: #aaaaaa;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.project-tag {
+    font-size: 9px;
+    color: #cccccc;
+
+    border: 1px solid #555555;
+    padding: 6px 8px;
+    border-radius: 20px;
+
+    white-space: nowrap;
+}
+
+/* ==========================
+   5. CALCULATOR DISPLAY
+========================== */
+
+.display {
+    min-height: 110px;
+
+    padding: 18px;
+    margin-bottom: 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    gap: 8px;
+
+    background: #050505;
+
+    border: 1px solid #333333;
+    border-radius: 17px;
+
+    overflow: hidden;
+}
+
+#previous-operand {
+    min-height: 18px;
+    width: 100%;
+
+    color: #999999;
+    font-size: 14px;
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+#current-operand {
+    max-width: 100%;
+
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: bold;
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================
+   6. BUTTON GRID
+========================== */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 11px;
+}
+
+.buttons button {
+    min-width: 0;
+    height: 61px;
+
+    border: none;
+    border-radius: 14px;
+
+    background: #ffffff;
+    color: #111111;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+/* Button hover */
+
+.buttons button:hover {
+    background: #dedede;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 12px rgba(255, 255, 255, 0.10);
+}
+
+/* Button click */
+
+.buttons button:active {
+    transform: scale(0.94);
+}
+
+/* Operator buttons */
+
+.buttons .operator {
+    background: #bdbdbd;
+    color: #111111;
+}
+
+.buttons .operator:hover {
+    background: #d5d5d5;
+}
+
+/* Equal button */
+
+.buttons .equal {
+    background: #555555;
+    color: #ffffff;
+}
+
+.buttons .equal:hover {
+    background: #777777;
+}
+
+/* Zero button */
+
+.buttons .zero {
+    grid-column: span 2;
+}
+
+/* ==========================
+   7. NAVIGATION LINKS
+========================== */
+
+.history-link,
+.back-link {
+    display: block;
+
+    margin-top: 20px;
+    padding: 13px;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: #ffffff;
+    background: #333333;
+
+    border: 1px solid #555555;
+    border-radius: 12px;
+
+    font-size: 13px;
+
+    transition: 0.2s ease;
+}
+
+.history-link:hover,
+.back-link:hover {
+    background: #555555;
+    transform: translateY(-2px);
+}
+
+/* Keyboard hint */
+
+.keyboard-hint {
+    margin-top: 15px;
+
+    text-align: center;
+    color: #888888;
+
+    font-size: 11px;
+}
+
+/* ==========================
+   8. HISTORY PAGE
+========================== */
+
+.history-page {
+    max-width: 500px;
+}
+
+.history-card {
+    padding: 18px;
+
+    background: #080808;
+
+    border: 1px solid #333333;
+    border-radius: 16px;
+}
+
+.history-page-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.history-page-actions h2 {
+    font-size: 15px;
+}
+
+/* Clear history button */
+
+#clear-history {
+    border: 1px solid #666666;
+
+    background: transparent;
+    color: #dddddd;
+
+    padding: 7px 12px;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#clear-history:hover {
+    background: #555555;
+    color: white;
+}
+
+/* History list */
+
+#history-list {
+    list-style: none;
+
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+#history-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    padding: 15px 5px;
+
+    border-bottom: 1px solid #292929;
+
+    color: #bbbbbb;
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+#history-list li strong {
+    color: #ffffff;
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+#history-list .empty-history {
+    display: block;
+
+    color: #777777;
+    text-align: center;
+
+    border: none;
+    padding: 25px 0;
+}
+
+/* History scrollbar */
+
+#history-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+#history-list::-webkit-scrollbar-thumb {
+    background: #555555;
+    border-radius: 10px;
+}
+
+/* ==========================
+   9. FOOTER
+========================== */
+
+.footer {
+    margin-top: 22px;
+
+    text-align: center;
+    color: #777777;
+
+    font-size: 11px;
+}
+
+/* ==========================
+   10. CARD ANIMATION
+========================== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================
+   11. MOBILE RESPONSIVE
+========================== */
+
+@media (max-width: 450px) {
+
+    body {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .calculator,
+    .history-page {
+        margin-top: 12px;
+
+        padding: 21px;
+        border-radius: 21px;
+    }
+
+    .buttons {
+        gap: 9px;
+    }
+
+    .buttons button {
+        height: 56px;
+        font-size: 17px;
+        border-radius: 12px;
+    }
+
+    #current-operand {
+        font-size: 30px;
+    }
+
+    .calculator-header h1,
+    .history-page-header h1 {
+        font-size: 22px;
+    }
+}
+
+/* ==========================
+   12. REDUCED MOTION
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
